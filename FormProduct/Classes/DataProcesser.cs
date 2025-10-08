@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace BanHangLuuNiem.Classes
+namespace FormProduct.Classes
 {
     internal class DataProcesser
     {
