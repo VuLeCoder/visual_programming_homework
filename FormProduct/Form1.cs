@@ -12,6 +12,10 @@ namespace FormProduct
 {
     public partial class Form1 : Form
     {
+        Classes.DataProcesser dtBase = new Classes.DataProcesser();
+        Classes.Function ft = new Classes.Function();
+        string fileAnh = "";
+
         public Form1()
         {
             InitializeComponent();
@@ -19,16 +23,16 @@ namespace FormProduct
 
         private void FormLoad(object sender, EventArgs e)
         {
-            //Lay du lieu bang chat lieu
+            //Lấy dữ liệu của bảng chất liệu đổ vào cb_ChatLieu
             DataTable dtChatLieu = dtBase.DocBang("Select * from tblChatLieu");
-            ft.FillCombox(cb_ChatLieu, dtChatLieu, "TenChatLieu", "MaChatLieu");
+            ft.FillComboBox(cb_ChatLieu, dtChatLieu, "TenChatLieu", "MaChatLieu");
             cb_ChatLieu.SelectedIndex = -1;
 
-            //Load du lieu len dgv_Hang
+            //Load dữ liệu lên dgv_Hang
             DataTable dtHang = dtBase.DocBang("select * from tblHang");
             dgv_Hang.DataSource = dtHang;
 
-            //Dinh dang dataGrid
+            //Định dạng dataGrid
             dgv_Hang.Columns[0].HeaderText = "Mã hàng";
             dgv_Hang.Columns[0].Width = 150;
 
@@ -50,7 +54,14 @@ namespace FormProduct
             dgv_Hang.Columns[6].HeaderText = "File ảnh";
             dgv_Hang.Columns[6].Width = 150;
 
+            dgv_Hang.BackgroundColor = Color.LightBlue;
+            dtHang.Dispose();
 
+            //Cấm click các nút Sửa, Xóa, Lưu và Bỏ qua
+            btn_Sua.Enabled = false;
+            btn_Xoa.Enabled = false;
+            btn_Luu.Enabled = false;
+            btn_BoQua.Enabled = false;
         }
     }
 }

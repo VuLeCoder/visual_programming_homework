@@ -348,6 +348,7 @@
             this.Controls.Add(this.label1);
             this.Name = "Form1";
             this.Text = "FormSanPham";
+            this.Load += new System.EventHandler(this.FormLoad);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_Hang)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Anh)).EndInit();
             this.ResumeLayout(false);
