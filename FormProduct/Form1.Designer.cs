@@ -218,6 +218,7 @@
             this.btn_ThemMoi.TabIndex = 17;
             this.btn_ThemMoi.Text = "Thêm mới";
             this.btn_ThemMoi.UseVisualStyleBackColor = true;
+            this.btn_ThemMoi.Click += new System.EventHandler(this.btn_ThemMoi_Click);
             // 
             // btn_Luu
             // 
@@ -228,6 +229,7 @@
             this.btn_Luu.TabIndex = 18;
             this.btn_Luu.Text = "Lưu";
             this.btn_Luu.UseVisualStyleBackColor = true;
+            this.btn_Luu.Click += new System.EventHandler(this.btn_Luu_Click);
             // 
             // btn_Sua
             // 
@@ -238,6 +240,7 @@
             this.btn_Sua.TabIndex = 19;
             this.btn_Sua.Text = "Sửa";
             this.btn_Sua.UseVisualStyleBackColor = true;
+            this.btn_Sua.Click += new System.EventHandler(this.btn_Sua_Click);
             // 
             // btn_Xoa
             // 
@@ -248,6 +251,7 @@
             this.btn_Xoa.TabIndex = 20;
             this.btn_Xoa.Text = "Xóa";
             this.btn_Xoa.UseVisualStyleBackColor = true;
+            this.btn_Xoa.Click += new System.EventHandler(this.btn_Xoa_Click);
             // 
             // btn_BoQua
             // 
@@ -258,6 +262,7 @@
             this.btn_BoQua.TabIndex = 21;
             this.btn_BoQua.Text = "Bỏ qua";
             this.btn_BoQua.UseVisualStyleBackColor = true;
+            this.btn_BoQua.Click += new System.EventHandler(this.btn_BoQua_Click);
             // 
             // btn_Thoat
             // 
@@ -276,6 +281,7 @@
             this.dgv_Hang.Name = "dgv_Hang";
             this.dgv_Hang.Size = new System.Drawing.Size(873, 200);
             this.dgv_Hang.TabIndex = 23;
+            this.dgv_Hang.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_Hang_CellClick);
             // 
             // pb_Anh
             // 
@@ -294,6 +300,7 @@
             this.btn_Anh.TabIndex = 25;
             this.btn_Anh.Text = "Ảnh";
             this.btn_Anh.UseVisualStyleBackColor = true;
+            this.btn_Anh.Click += new System.EventHandler(this.btn_Anh_Click);
             // 
             // label8
             // 
