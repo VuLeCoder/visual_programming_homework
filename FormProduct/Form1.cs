@@ -14,16 +14,16 @@ namespace FormProduct
 {
     public partial class Form1 : Form
     {
-        private FormLogin login;
+        private FormMain form;
 
         Classes.DataProcesser dtBase = new Classes.DataProcesser();
         Classes.Function ft = new Classes.Function();
         string fileAnh = "";
 
-        public Form1(FormLogin login)
+        public Form1(FormMain form)
         {
             InitializeComponent();
-            this.login = login;
+            this.form = form;
         }
 
         private void ResetValue()
@@ -340,7 +340,7 @@ namespace FormProduct
 
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
         {
-            login.Show();
+            form.Show();
         }
     }
 }
