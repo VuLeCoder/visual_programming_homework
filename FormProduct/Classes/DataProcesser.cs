@@ -10,7 +10,8 @@ namespace FormProduct.Classes
 {
     internal class DataProcesser
     {
-        string strConnect = "Data Source=DESKTOP-SDTPQKS\\SQLEXPRESS;DataBase=DuLieu;Intergrated";
+        //string strConnect = "Data Source=DESKTOP-SDTPQKS\\SQLEXPRESS;DataBase=DuLieu;Intergrated";
+        string strConnect = @"Server=.\SQLEXPRESS;Database=BanHang;Trusted_Connection=True;";
         SqlConnection sqlConnect = null;
 
         private void KetNoiCSDL()
