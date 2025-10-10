@@ -198,6 +198,7 @@
             this.btn_TimKiem.TabIndex = 15;
             this.btn_TimKiem.Text = "Tìm kiếm";
             this.btn_TimKiem.UseVisualStyleBackColor = true;
+            this.btn_TimKiem.Click += new System.EventHandler(this.btn_TimKiem_Click);
             // 
             // btn_XuatRaExcel
             // 
@@ -273,6 +274,7 @@
             this.btn_Thoat.TabIndex = 22;
             this.btn_Thoat.Text = "Thoát";
             this.btn_Thoat.UseVisualStyleBackColor = true;
+            this.btn_Thoat.Click += new System.EventHandler(this.btn_Thoat_Click);
             // 
             // dgv_Hang
             // 
@@ -355,6 +357,8 @@
             this.Controls.Add(this.label1);
             this.Name = "Form1";
             this.Text = "FormSanPham";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Form1_FormClosed);
             this.Load += new System.EventHandler(this.FormLoad);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_Hang)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_Anh)).EndInit();

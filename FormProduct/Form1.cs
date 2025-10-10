@@ -1,4 +1,6 @@
-﻿using System;
+﻿using FormProduct.Classes;
+using FormProduct.Login;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,13 +14,16 @@ namespace FormProduct
 {
     public partial class Form1 : Form
     {
+        private FormLogin login;
+
         Classes.DataProcesser dtBase = new Classes.DataProcesser();
         Classes.Function ft = new Classes.Function();
         string fileAnh = "";
 
-        public Form1()
+        public Form1(FormLogin login)
         {
             InitializeComponent();
+            this.login = login;
         }
 
         private void ResetValue()
@@ -38,7 +43,7 @@ namespace FormProduct
         private void FormLoad(object sender, EventArgs e)
         {
             //Lấy dữ liệu của bảng chất liệu đổ vào cb_ChatLieu
-            DataTable dtChatLieu = dtBase.DocBang("Select * from tblChatLieu");
+            DataTable dtChatLieu = dtBase.DocBang("select * from tblChatLieu");
             ft.FillComboBox(cb_ChatLieu, dtChatLieu, "TenChatLieu", "MaChatLieu");
             cb_ChatLieu.SelectedIndex = -1;
 
@@ -205,7 +210,7 @@ namespace FormProduct
                     "SoLuong = " + Convert.ToInt16(txt_SoLuong.Text) + ", " +
                     "DonGiaNhap = " + float.Parse(txt_DonGiaNhap.Text) + ", " +
                     "DonGiaBan = " + float.Parse(txt_DonGiaBan.Text) + ", " +
-                    "Anh = '" + fileAnh + "', " +
+                    "FileAnh = '" + fileAnh + "', " +
                     "GhiChu = N'" + txt_GhiChu.Text + "' " +
                     "where MaHang = '" + txt_MaHang.Text + "'";
                 dtBase.CapNhatDuLieu(strUpdate);
@@ -277,6 +282,65 @@ namespace FormProduct
             btn_BoQua.Enabled = false;
 
             btn_ThemMoi.Enabled = true;
+        }
+
+        private void btn_TimKiem_Click(object sender, EventArgs e)
+        {
+            if (
+                txt_MaHang.Text.Trim() == "" &&
+                txt_TenHang.Text.Trim() == "" &&
+                cb_ChatLieu.Text.Trim() == "" &&
+                txt_SoLuong.Text.Trim() == "" &&
+                txt_DonGiaNhap.Text.Trim() == "" &&
+                txt_DonGiaBan.Text.Trim() == ""
+            )
+            {
+                MessageBox.Show("Bạn phải nhập ít nhất một thông tin hàng hóa để tìm kiếm");
+                txt_MaHang.Focus();
+                return;
+            }
+
+            string sql = "select * from tblHang where 1 = 1";
+
+            if (txt_MaHang.Text.Trim() != "")
+                sql += " and MaHang = '" + txt_MaHang.Text.Trim() + "'";
+
+            if (txt_TenHang.Text.Trim() != "")
+                sql += " and TenHang like N'%" + txt_TenHang.Text.Trim() + "%'";
+
+            if (cb_ChatLieu.Text.Trim() != "")
+                sql += " and MaChatLieu = '" + cb_ChatLieu.SelectedValue + "'";
+
+            if (txt_SoLuong.Text.Trim() != "")
+                sql += " and SoLuong = " + txt_SoLuong.Text.Trim();
+
+            if (txt_DonGiaNhap.Text.Trim() != "")
+                sql += " and DonGiaNhap = " + txt_DonGiaNhap.Text.Trim();
+
+            if (txt_DonGiaBan.Text.Trim() != "")
+                sql += " and DonGiaBan = " + txt_DonGiaBan.Text.Trim();
+
+            // Đưa dữ liệu ra dgv_Hang
+            dgv_Hang.DataSource = dtBase.DocBang(sql);
+        }
+
+        private void btn_Thoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (MessageBox.Show("Bạn có chắc chắn thoát không", "Thoát",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
+        }
+
+        private void Form1_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            login.Show();
         }
     }
 }
