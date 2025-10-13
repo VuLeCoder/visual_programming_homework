@@ -41,7 +41,7 @@ namespace FormProduct.Login
             if(db.DocBang(queryUser).Rows.Count > 0)
             {
                 username = txt_Username.Text;
-                Form1 formMain = new Form1(this);
+                FormMain formMain = new FormMain(this);
 
                 this.Hide();
                 formMain.Show();
