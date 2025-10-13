@@ -50,7 +50,9 @@ namespace FormProduct
 
         private void ts_HoaDon_Click(object sender, EventArgs e)
         {
-
+            FormHoaDon formHoaDon = new FormHoaDon(this);
+            formHoaDon.Show();
+            this.Hide();
         }
 
         private void ts_Thoat_Click(object sender, EventArgs e)
