@@ -63,7 +63,7 @@
             // 
             this.btn_Thoat.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Thoat.Location = new System.Drawing.Point(844, 460);
-            this.btn_Thoat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Thoat.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Thoat.Name = "btn_Thoat";
             this.btn_Thoat.Size = new System.Drawing.Size(128, 39);
             this.btn_Thoat.TabIndex = 10;
@@ -75,7 +75,7 @@
             // 
             this.btn_BoQua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_BoQua.Location = new System.Drawing.Point(685, 460);
-            this.btn_BoQua.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_BoQua.Margin = new System.Windows.Forms.Padding(4);
             this.btn_BoQua.Name = "btn_BoQua";
             this.btn_BoQua.Size = new System.Drawing.Size(128, 39);
             this.btn_BoQua.TabIndex = 9;
@@ -86,8 +86,8 @@
             // btn_Xoa
             // 
             this.btn_Xoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btn_Xoa.Location = new System.Drawing.Point(525, 460);
-            this.btn_Xoa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Xoa.Location = new System.Drawing.Point(525, 462);
+            this.btn_Xoa.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Xoa.Name = "btn_Xoa";
             this.btn_Xoa.Size = new System.Drawing.Size(128, 39);
             this.btn_Xoa.TabIndex = 8;
@@ -99,7 +99,7 @@
             // 
             this.btn_Sua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Sua.Location = new System.Drawing.Point(368, 460);
-            this.btn_Sua.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Sua.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Sua.Name = "btn_Sua";
             this.btn_Sua.Size = new System.Drawing.Size(128, 39);
             this.btn_Sua.TabIndex = 7;
@@ -111,7 +111,7 @@
             // 
             this.btn_Luu.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Luu.Location = new System.Drawing.Point(213, 460);
-            this.btn_Luu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Luu.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Luu.Name = "btn_Luu";
             this.btn_Luu.Size = new System.Drawing.Size(128, 39);
             this.btn_Luu.TabIndex = 6;
@@ -123,7 +123,7 @@
             // 
             this.btn_Them.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Them.Location = new System.Drawing.Point(56, 460);
-            this.btn_Them.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Them.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Them.Name = "btn_Them";
             this.btn_Them.Size = new System.Drawing.Size(128, 39);
             this.btn_Them.TabIndex = 1;
@@ -135,17 +135,18 @@
             // 
             this.dgv_Khach.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_Khach.Location = new System.Drawing.Point(56, 217);
-            this.dgv_Khach.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgv_Khach.Margin = new System.Windows.Forms.Padding(4);
             this.dgv_Khach.Name = "dgv_Khach";
             this.dgv_Khach.RowHeadersWidth = 51;
             this.dgv_Khach.Size = new System.Drawing.Size(916, 217);
             this.dgv_Khach.TabIndex = 29;
+            this.dgv_Khach.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_Khach_CellClick);
             // 
             // txt_TenKhach
             // 
             this.txt_TenKhach.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_TenKhach.Location = new System.Drawing.Point(208, 149);
-            this.txt_TenKhach.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_TenKhach.Margin = new System.Windows.Forms.Padding(4);
             this.txt_TenKhach.Name = "txt_TenKhach";
             this.txt_TenKhach.Size = new System.Drawing.Size(265, 26);
             this.txt_TenKhach.TabIndex = 3;
@@ -154,7 +155,7 @@
             // 
             this.txt_MaKhach.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_MaKhach.Location = new System.Drawing.Point(208, 98);
-            this.txt_MaKhach.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_MaKhach.Margin = new System.Windows.Forms.Padding(4);
             this.txt_MaKhach.Name = "txt_MaKhach";
             this.txt_MaKhach.Size = new System.Drawing.Size(265, 26);
             this.txt_MaKhach.TabIndex = 2;
@@ -185,7 +186,7 @@
             // 
             this.txt_SDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_SDT.Location = new System.Drawing.Point(668, 149);
-            this.txt_SDT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_SDT.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SDT.Name = "txt_SDT";
             this.txt_SDT.Size = new System.Drawing.Size(265, 26);
             this.txt_SDT.TabIndex = 5;
@@ -194,7 +195,7 @@
             // 
             this.txt_DiaChi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_DiaChi.Location = new System.Drawing.Point(668, 98);
-            this.txt_DiaChi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_DiaChi.Margin = new System.Windows.Forms.Padding(4);
             this.txt_DiaChi.Name = "txt_DiaChi";
             this.txt_DiaChi.Size = new System.Drawing.Size(265, 26);
             this.txt_DiaChi.TabIndex = 4;
@@ -242,7 +243,7 @@
             this.Controls.Add(this.btn_Luu);
             this.Controls.Add(this.btn_Them);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormKhachHang";
             this.Text = "FormKhachHang";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormKhachHang_FormClosing);

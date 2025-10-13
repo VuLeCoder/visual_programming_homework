@@ -194,5 +194,20 @@ namespace FormProduct
 
             btn_Them.Enabled = true;
         }
+
+        private void dgv_Khach_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            btn_Sua.Enabled = true;
+            btn_Xoa.Enabled = true;
+            btn_BoQua.Enabled = true;
+
+            btn_Them.Enabled = false;
+            btn_Luu.Enabled = false;
+
+            txt_MaKhach.Text = dgv_Khach.CurrentRow.Cells[0].Value.ToString();
+            txt_TenKhach.Text = dgv_Khach.CurrentRow.Cells[1].Value.ToString();
+            txt_DiaChi.Text = dgv_Khach.CurrentRow.Cells[2].Value.ToString();
+            txt_SDT.Text = dgv_Khach.CurrentRow.Cells[3].Value.ToString();
+        }
     }
 }
