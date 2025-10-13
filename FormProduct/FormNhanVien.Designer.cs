@@ -56,7 +56,7 @@
             // 
             this.txt_SDT.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_SDT.Location = new System.Drawing.Point(675, 154);
-            this.txt_SDT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_SDT.Margin = new System.Windows.Forms.Padding(4);
             this.txt_SDT.Name = "txt_SDT";
             this.txt_SDT.Size = new System.Drawing.Size(265, 26);
             this.txt_SDT.TabIndex = 6;
@@ -65,7 +65,7 @@
             // 
             this.txt_DiaChi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_DiaChi.Location = new System.Drawing.Point(675, 103);
-            this.txt_DiaChi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_DiaChi.Margin = new System.Windows.Forms.Padding(4);
             this.txt_DiaChi.Name = "txt_DiaChi";
             this.txt_DiaChi.Size = new System.Drawing.Size(265, 26);
             this.txt_DiaChi.TabIndex = 5;
@@ -96,7 +96,7 @@
             // 
             this.txt_TenNhanVien.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_TenNhanVien.Location = new System.Drawing.Point(215, 154);
-            this.txt_TenNhanVien.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_TenNhanVien.Margin = new System.Windows.Forms.Padding(4);
             this.txt_TenNhanVien.Name = "txt_TenNhanVien";
             this.txt_TenNhanVien.Size = new System.Drawing.Size(265, 26);
             this.txt_TenNhanVien.TabIndex = 3;
@@ -105,7 +105,7 @@
             // 
             this.txt_MaNhanVien.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_MaNhanVien.Location = new System.Drawing.Point(215, 103);
-            this.txt_MaNhanVien.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_MaNhanVien.Margin = new System.Windows.Forms.Padding(4);
             this.txt_MaNhanVien.Name = "txt_MaNhanVien";
             this.txt_MaNhanVien.Size = new System.Drawing.Size(265, 26);
             this.txt_MaNhanVien.TabIndex = 2;
@@ -136,17 +136,18 @@
             // 
             this.dgv_NhanVien.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_NhanVien.Location = new System.Drawing.Point(48, 270);
-            this.dgv_NhanVien.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgv_NhanVien.Margin = new System.Windows.Forms.Padding(4);
             this.dgv_NhanVien.Name = "dgv_NhanVien";
             this.dgv_NhanVien.RowHeadersWidth = 51;
             this.dgv_NhanVien.Size = new System.Drawing.Size(916, 217);
             this.dgv_NhanVien.TabIndex = 0;
+            this.dgv_NhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_NhanVien_CellClick);
             // 
             // btn_Thoat
             // 
             this.btn_Thoat.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Thoat.Location = new System.Drawing.Point(836, 513);
-            this.btn_Thoat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Thoat.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Thoat.Name = "btn_Thoat";
             this.btn_Thoat.Size = new System.Drawing.Size(128, 39);
             this.btn_Thoat.TabIndex = 13;
@@ -158,7 +159,7 @@
             // 
             this.btn_BoQua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_BoQua.Location = new System.Drawing.Point(677, 513);
-            this.btn_BoQua.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_BoQua.Margin = new System.Windows.Forms.Padding(4);
             this.btn_BoQua.Name = "btn_BoQua";
             this.btn_BoQua.Size = new System.Drawing.Size(128, 39);
             this.btn_BoQua.TabIndex = 12;
@@ -170,7 +171,7 @@
             // 
             this.btn_Xoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Xoa.Location = new System.Drawing.Point(517, 513);
-            this.btn_Xoa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Xoa.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Xoa.Name = "btn_Xoa";
             this.btn_Xoa.Size = new System.Drawing.Size(128, 39);
             this.btn_Xoa.TabIndex = 11;
@@ -182,7 +183,7 @@
             // 
             this.btn_Sua.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Sua.Location = new System.Drawing.Point(360, 513);
-            this.btn_Sua.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Sua.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Sua.Name = "btn_Sua";
             this.btn_Sua.Size = new System.Drawing.Size(128, 39);
             this.btn_Sua.TabIndex = 10;
@@ -194,7 +195,7 @@
             // 
             this.btn_Luu.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Luu.Location = new System.Drawing.Point(205, 513);
-            this.btn_Luu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Luu.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Luu.Name = "btn_Luu";
             this.btn_Luu.Size = new System.Drawing.Size(128, 39);
             this.btn_Luu.TabIndex = 9;
@@ -206,7 +207,7 @@
             // 
             this.btn_Them.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btn_Them.Location = new System.Drawing.Point(48, 513);
-            this.btn_Them.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn_Them.Margin = new System.Windows.Forms.Padding(4);
             this.btn_Them.Name = "btn_Them";
             this.btn_Them.Size = new System.Drawing.Size(128, 39);
             this.btn_Them.TabIndex = 1;
@@ -252,7 +253,7 @@
             // 
             this.txt_NgaySinh.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.txt_NgaySinh.Location = new System.Drawing.Point(215, 206);
-            this.txt_NgaySinh.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txt_NgaySinh.Margin = new System.Windows.Forms.Padding(4);
             this.txt_NgaySinh.Mask = "00/00/0000";
             this.txt_NgaySinh.Name = "txt_NgaySinh";
             this.txt_NgaySinh.Size = new System.Drawing.Size(179, 26);
@@ -264,7 +265,7 @@
             this.rdb_Nam.AutoSize = true;
             this.rdb_Nam.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.rdb_Nam.Location = new System.Drawing.Point(675, 207);
-            this.rdb_Nam.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.rdb_Nam.Margin = new System.Windows.Forms.Padding(4);
             this.rdb_Nam.Name = "rdb_Nam";
             this.rdb_Nam.Size = new System.Drawing.Size(65, 24);
             this.rdb_Nam.TabIndex = 7;
@@ -277,7 +278,7 @@
             this.rdb_Nu.AutoSize = true;
             this.rdb_Nu.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.rdb_Nu.Location = new System.Drawing.Point(777, 207);
-            this.rdb_Nu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.rdb_Nu.Margin = new System.Windows.Forms.Padding(4);
             this.rdb_Nu.Name = "rdb_Nu";
             this.rdb_Nu.Size = new System.Drawing.Size(51, 24);
             this.rdb_Nu.TabIndex = 8;
@@ -311,7 +312,7 @@
             this.Controls.Add(this.btn_Luu);
             this.Controls.Add(this.btn_Them);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormNhanVien";
             this.Text = "FormNhanVien";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormNhanVien_FormClosing);

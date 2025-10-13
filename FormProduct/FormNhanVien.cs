@@ -226,5 +226,25 @@ namespace FormProduct
 
             ResetValue();
         }
+
+        private void dgv_NhanVien_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            btn_Sua.Enabled = true;
+            btn_Xoa.Enabled = true;
+            btn_BoQua.Enabled = true;
+
+            btn_Them.Enabled = false;
+            btn_Luu.Enabled = false;
+
+            txt_MaNhanVien.Text = dgv_NhanVien.CurrentRow.Cells[0].Value.ToString();
+            txt_TenNhanVien.Text = dgv_NhanVien.CurrentRow.Cells[1].Value.ToString();
+            txt_NgaySinh.Text = dgv_NhanVien.CurrentRow.Cells[3].Value.ToString();
+            txt_DiaChi.Text = dgv_NhanVien.CurrentRow.Cells[4].Value.ToString();
+            txt_SDT.Text = dgv_NhanVien.CurrentRow.Cells[5].Value.ToString();
+
+            string GioiTinh = dgv_NhanVien.CurrentRow.Cells[2].Value.ToString();
+            if(GioiTinh == "Nam") { rdb_Nam.Checked = true; }
+            else { rdb_Nu.Checked = true; }
+        }
     }
 }
