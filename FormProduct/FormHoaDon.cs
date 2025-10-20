@@ -280,6 +280,7 @@ namespace FormProduct
         private void txt_SDT_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode != Keys.Enter) { return; }
+
             if (txt_SDT.Text.Trim().Length == 0) { return; }
             if (txt_SDT.Text.Trim().Length < 10)
             {
@@ -304,8 +305,29 @@ namespace FormProduct
                 return;
             }
 
+            txt_DiaChi.Text = "";
+            txt_NhanVien.Text = "";
+            cb_MaKhachHang.Text = SinhMaKhach();
+
             txt_TenKhachHang.Enabled = true;
             txt_DiaChi.Enabled = true;
+            cb_MaKhachHang.Enabled = false;
+
+            txt_NhanVien.Focus();
+        }
+
+        private string SinhMaKhach()
+        {
+            int idKH = dtBase.DocBang("select MaKhachHang from tblKhachHang").Rows.Count;
+            string MaKH = idKH.ToString("D3");
+            DataTable dtKhach = dtBase.DocBang("select * from tblKhachHang where MaKhachHang = '" + MaKH + "'");
+            while (dtKhach.Rows.Count > 0)
+            {
+                ++idKH;
+                MaKH = idKH.ToString("D3");
+                dtKhach = dtBase.DocBang("select * from tblKhachHang where MaKhachHang = '" + MaKH + "'");
+            }
+            return MaKH;
         }
 
         private void AddNewKhachHang()
@@ -320,18 +342,21 @@ namespace FormProduct
 
             }
 
-            if(cb_MaKhachHang.Text.Trim().Length == 0)
-            {
+            //if(cb_MaKhachHang.Text.Trim().Length == 0)
+            //{
 
-            }
+            //}
 
-            DataTable dtKhach = dtBase.DocBang("select * from tblKhachHang where MaKhachHang = '" + cb_MaKhachHang.Text + "'");
-            if (dtKhach.Rows.Count > 0)
-            {
-                MessageBox.Show("Mã khách hàng đã tồn tại. Mời bạn nhập mã khác!");
-                cb_MaKhachHang.Focus();
-                return;
-            }
+            //DataTable dtKhach = dtBase.DocBang("select * from tblKhachHang where MaKhachHang = '" + cb_MaKhachHang.Text + "'");
+            //if (dtKhach.Rows.Count > 0)
+            //{
+            //    MessageBox.Show("Mã khách hàng đã tồn tại. Mời bạn nhập mã khác!");
+            //    cb_MaKhachHang.Focus();
+            //    return;
+            //}
+
+
+            
 
             string strInsert =
                 "Insert into tblKhachHang values('" +
@@ -342,6 +367,7 @@ namespace FormProduct
             MessageBox.Show("Thêm Khách hàng thành công!");
             txt_TenKhachHang.Enabled = false;
             txt_DiaChi.Enabled = false;
+            cb_MaKhachHang.Enabled = true;
         }
 
         private void cb_MaKhachHang_KeyDown(object sender, KeyEventArgs e)
