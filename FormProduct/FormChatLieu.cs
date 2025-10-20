@@ -100,8 +100,8 @@ namespace FormProduct
             {
                 string strUpdate =
                     "update tblChatLieu set " +
-                    "TenChatLieu = '" + txt_TenChatLieu + "' " +
-                    "where MaChatLieu = '" + txt_MaChatLieu +"'";
+                    "TenChatLieu = '" + txt_TenChatLieu.Text + "' " +
+                    "where MaChatLieu = '" + txt_MaChatLieu.Text +"'";
                 dtBase.CapNhatDuLieu(strUpdate);
             }
 
