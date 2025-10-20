@@ -30,6 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txt_MaNhanVien = new System.Windows.Forms.TextBox();
             this.date_NgayBan = new System.Windows.Forms.DateTimePicker();
             this.cb_MaKhachHang = new System.Windows.Forms.ComboBox();
             this.txt_DiaChi = new System.Windows.Forms.TextBox();
@@ -72,7 +73,6 @@
             this.btn_TimKiem = new System.Windows.Forms.Button();
             this.label19 = new System.Windows.Forms.Label();
             this.cb_TKMaHoaDon = new System.Windows.Forms.ComboBox();
-            this.txt_MaNhanVien = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.num_SoLuong)).BeginInit();
@@ -116,6 +116,15 @@
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin chung";
+            // 
+            // txt_MaNhanVien
+            // 
+            this.txt_MaNhanVien.Enabled = false;
+            this.txt_MaNhanVien.Location = new System.Drawing.Point(169, 126);
+            this.txt_MaNhanVien.Name = "txt_MaNhanVien";
+            this.txt_MaNhanVien.ReadOnly = true;
+            this.txt_MaNhanVien.Size = new System.Drawing.Size(250, 26);
+            this.txt_MaNhanVien.TabIndex = 0;
             // 
             // date_NgayBan
             // 
@@ -287,7 +296,7 @@
             this.num_SoLuong.Name = "num_SoLuong";
             this.num_SoLuong.Size = new System.Drawing.Size(148, 26);
             this.num_SoLuong.TabIndex = 12;
-            this.num_SoLuong.ValueChanged += new System.EventHandler(this.num_SoLuong_ValueChanged);
+            this.num_SoLuong.KeyDown += new System.Windows.Forms.KeyEventHandler(this.num_SoLuong_KeyDown);
             // 
             // btn_Them
             // 
@@ -406,6 +415,7 @@
             this.dgv_MatHang.RowTemplate.Height = 24;
             this.dgv_MatHang.Size = new System.Drawing.Size(907, 251);
             this.dgv_MatHang.TabIndex = 0;
+            this.dgv_MatHang.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_MatHang_CellClick);
             // 
             // cb_MaHang
             // 
@@ -440,7 +450,7 @@
             this.txt_GiamGia.Name = "txt_GiamGia";
             this.txt_GiamGia.Size = new System.Drawing.Size(148, 26);
             this.txt_GiamGia.TabIndex = 13;
-            this.txt_GiamGia.TextChanged += new System.EventHandler(this.txt_GiamGia_TextChanged);
+            this.txt_GiamGia.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txt_GiamGia_KeyDown);
             // 
             // label14
             // 
@@ -536,15 +546,6 @@
             this.cb_TKMaHoaDon.Size = new System.Drawing.Size(220, 28);
             this.cb_TKMaHoaDon.TabIndex = 21;
             this.cb_TKMaHoaDon.SelectedIndexChanged += new System.EventHandler(this.cb_TKMaHoaDon_SelectedIndexChanged);
-            // 
-            // txt_MaNhanVien
-            // 
-            this.txt_MaNhanVien.Enabled = false;
-            this.txt_MaNhanVien.Location = new System.Drawing.Point(169, 126);
-            this.txt_MaNhanVien.Name = "txt_MaNhanVien";
-            this.txt_MaNhanVien.ReadOnly = true;
-            this.txt_MaNhanVien.Size = new System.Drawing.Size(250, 26);
-            this.txt_MaNhanVien.TabIndex = 0;
             // 
             // FormHoaDon
             // 

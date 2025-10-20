@@ -73,7 +73,6 @@ namespace FormProduct
             ft.FillComboBox(cb_TKMaHoaDon, dtBase.DocBang("select MaHDBan from tblHDBan"), "MaHDBan", "MaHDBan");
             cb_TKMaHoaDon.SelectedIndex = -1;
 
-            
             txt_GiamGia.Text = "0";
         }
 
@@ -168,15 +167,48 @@ namespace FormProduct
             }
 
             txt_ThanhTien.Text = ((1.0 - giamGia/100) * donGia * cnt).ToString();
+            if(cnt > 0)
+            {
+                updateChiTietHD();
+            }
         }
 
-        private void num_SoLuong_ValueChanged(object sender, EventArgs e)
+        private void updateChiTietHD()
         {
+            string strInsert = "Insert into tblChiTietHDBan values('" +
+                txt_MaHoaDon.Text + "', N'" + cb_MaHang.Text + "', " + (int)num_SoLuong.Value + ", " +
+                float.Parse(txt_GiamGia.Text) + ", " + float.Parse(txt_ThanhTien.Text) + ")";
+            dtBase.CapNhatDuLieu(strInsert);
+
+            txt_TongTien.Text = (float.Parse(txt_TongTien.Text) + float.Parse(txt_ThanhTien.Text)).ToString();
+
+            dgv_MatHang.DataSource = dtBase.DocBang("select MaHang, SoLuong, GiamGia, ThanhTien from tblChiTietHDBan where MaHDBan ='" + txt_MaHoaDon.Text + "'");
+            //dgv_MatHang.Columns.Add("MaHang", "Mã hàng");
+            dgv_MatHang.Columns[0].HeaderText = "Mã hàng";
+            dgv_MatHang.Columns[0].Width = 150;
+
+            //dgv_MatHang.Columns.Add("SoLuong", "Số lượng");
+            dgv_MatHang.Columns[1].HeaderText = "Số lượng";
+            dgv_MatHang.Columns[1].Width = 150;
+
+            //dgv_MatHang.Columns.Add("GiamGia", "Giảm giá");
+            dgv_MatHang.Columns[2].HeaderText = "Giảm giá";
+            dgv_MatHang.Columns[2].Width = 150;
+
+            //dgv_MatHang.Columns.Add("ThanhTien", "Thành tiền");
+            dgv_MatHang.Columns[3].HeaderText = "Thành tiền";
+            dgv_MatHang.Columns[3].Width = 150;
+        }
+
+        private void txt_GiamGia_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(e.KeyCode != Keys.Enter) { return; }
             changeThanhTien();
         }
 
-        private void txt_GiamGia_TextChanged(object sender, EventArgs e)
+        private void num_SoLuong_KeyDown(object sender, KeyEventArgs e)
         {
+            if(e.KeyCode != Keys.Enter) { return; }
             changeThanhTien();
         }
 
@@ -198,6 +230,7 @@ namespace FormProduct
 
             MaHD += id.ToString("D4");
             txt_MaHoaDon.Text = MaHD;
+            txt_TongTien.Text = "0";
 
             // check valid
 
@@ -236,10 +269,16 @@ namespace FormProduct
 
         private void btn_Luu_Click(object sender, EventArgs e)
         {
-            string strInsert =
-                    "Insert into tblChiTietHDBan values('" +
-                        txt_MaHoaDon.Text + "', N'" + cb_MaHang.Text + "', " + (int)num_SoLuong.Value + ", " +
-                        float.Parse(txt_GiamGia.Text) + ", " + float.Parse(txt_ThanhTien.Text) + ")";
+            if(cb_MaKhachHang.Text.Trim().Length == 0)
+            {
+                cb_MaKhachHang.Focus();
+                return;
+            }
+
+            string strInsert = "Insert into tblHDBan values ('" + 
+                txt_MaHoaDon.Text + "', '" + txt_MaNhanVien.Text + "', '" + 
+                date_NgayBan.Text + "', '" + cb_MaKhachHang.Text + "', " + 
+                float.Parse(txt_TongTien.Text) + ")";
             dtBase.CapNhatDuLieu(strInsert);
         }
 
@@ -334,12 +373,12 @@ namespace FormProduct
         {
             if(txt_DiaChi.Text.Trim().Length == 0)
             {
-
+                return;
             }
 
             if (txt_TenKhachHang.Text.Trim().Length == 0)
             {
-
+                return;
             }
 
             //if(cb_MaKhachHang.Text.Trim().Length == 0)
@@ -354,9 +393,6 @@ namespace FormProduct
             //    cb_MaKhachHang.Focus();
             //    return;
             //}
-
-
-            
 
             string strInsert =
                 "Insert into tblKhachHang values('" +
@@ -386,6 +422,20 @@ namespace FormProduct
         {
             if (e.KeyCode != Keys.Enter) { return; }
             AddNewKhachHang();
+        }
+
+        private void dgv_MatHang_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) { return; }
+            
+            DataGridViewRow row = dgv_MatHang.Rows[e.RowIndex];
+            string queryDel = "delete tblChiTietHDBan where MaHDBan = '" + 
+                txt_MaHoaDon.Text + "' and MaHang = '" + row.Cells["MaHang"].Value.ToString() + "'";
+            dtBase.CapNhatDuLieu(queryDel);
+
+            dgv_MatHang.DataSource = dtBase.DocBang("select MaHang, SoLuong, GiamGia, ThanhTien from tblChiTietHDBan where MaHDBan ='" + txt_MaHoaDon.Text + "'");
+
+            //MessageBox.Show("Xóa thành công");
         }
     }
 }
