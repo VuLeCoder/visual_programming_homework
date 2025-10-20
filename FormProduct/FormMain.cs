@@ -20,6 +20,11 @@ namespace FormProduct
             InitializeComponent();
         }
 
+        public string getUser()
+        {
+            return login.getUser();
+        } 
+
         private void ts_ChatLieu_Click(object sender, EventArgs e)
         {
             FormChatLieu formChatLieu = new FormChatLieu(this);

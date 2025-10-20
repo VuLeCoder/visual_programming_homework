@@ -21,6 +21,11 @@ namespace FormProduct.Login
             InitializeComponent();
         }
 
+        public string getUser()
+        {
+            return username;
+        }
+
         private void btn_DangNhap_Click(object sender, EventArgs e)
         {
             if(txt_Username.Text.Trim() == "")
@@ -37,7 +42,7 @@ namespace FormProduct.Login
                 return;
             }
 
-            string queryUser = "select * from tblUser where username = '" + txt_Username.Text + "' and password = '" + txt_Password.Text + "'";
+            string queryUser = "select * from tblNhanVien where MaNhanVien = '" + txt_Username.Text + "' and password = '" + txt_Password.Text + "'";
             if(db.DocBang(queryUser).Rows.Count > 0)
             {
                 username = txt_Username.Text;
@@ -77,6 +82,16 @@ namespace FormProduct.Login
             {
                 e.SuppressKeyPress = true; // Ngăn xuống dòng
             }
+        }
+        
+        private void btn_DangKy_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txt_Username_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
